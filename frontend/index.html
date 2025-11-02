@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐾 Pet Adoption Center</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <button id="darkToggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+    <h1>🐾 Pet Adoption Center</h1>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard"></div>
+
+    <!-- Pie Charts Section -->
+    <div class="pie-charts-container">
+      <div class="pie-chart-box">
+        <h3>📊 Available Pets by Type</h3>
+        <canvas id="availableChart"></canvas>
+      </div>
+      <div class="pie-chart-box">
+        <h3>📊 Adopted Pets by Type</h3>
+        <canvas id="adoptedChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Add Pet Form -->
+    <div class="form">
+      <input id="name" placeholder="Pet Name" />
+      <input id="type" placeholder="Type (Dog, Cat...)" />
+      <input id="age" type="number" placeholder="Age" />
+      <input id="breed" placeholder="Breed" />
+      <input id="status" placeholder="Status (Available / Adopted)" />
+      <button onclick="addPet()">Add Pet</button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter">
+      <label>Filter by Status:</label>
+      <select id="statusFilter" onchange="getPets()">
+        <option value="All">All</option>
+        <option value="Available">Available</option>
+        <option value="Adopted">Adopted</option>
+      </select>
+    </div>
+
+    <h2>🐕 Pets by Type</h2>
+    <div id="pet-list"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
